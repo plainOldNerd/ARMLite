@@ -1,0 +1,46 @@
+// configuration
+// r0 is player name
+// r1 is a string such as "computer"
+// NOT TO BE MODIFIED r2 is the max. number of matches to be chosen
+// r3 will be whether the game is human-only or human vs. computer, 0 for human-only, 1 for human vs. computer
+// r4 will store the remaining matches
+// r9 is a temporary storage unit for anything
+// ...
+// for this assignment, only up to 7 matches may be removed
+      mov r2, #7
+// for stage 1 there is no computer player
+      mov r3, #0
+      mov r9, #entername
+      str r9, .WriteString
+      mov r0, #playername
+      str r0, .ReadString
+      b entermatchsticks
+halte: halt
+entername: .ASCIZ "Please enter you name: "
+playername: .BLOCK 128
+entermatchsticksprompt: .ASCIZ "Enter the initial number of matchsticks (10 - 100): \n"
+player1is: .ASCIZ "player 1 is "
+matchesremaining: .ASCIZ "Matches remaining: "
+newline: .ASCIZ "\n"
+printstartup:
+      mov r9, #player1is
+      str r9, .WriteString
+      mov r9, r0
+      str r9, .WriteString
+      mov r9, #newline
+      str r9, .WriteString
+      mov r9, #matchesremaining
+      str r9, .WriteString
+      str r4, .WriteUnsignedNum
+      mov r9, #newline
+      str r9, .WriteString
+      b halte
+entermatchsticks:
+      mov r9, #entermatchsticksprompt
+      str r9, .WriteString
+      ldr r4, .InputNum
+      cmp r4, #10
+      blt entermatchsticks
+      cmp r4, #100
+      bgt entermatchsticks
+      b printstartup
